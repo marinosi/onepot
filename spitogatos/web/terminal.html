@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Property terminal · Athens Home Atlas</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/terminal.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/listing-ui.js"></script><script defer src="/terminal.js"></script><script defer src="/chat-analysis.js"></script><script defer src="/terminal-chat.js"></script></head>
+<body><header><a href="/">Λ &nbsp; Athens Home Atlas</a><span class="edition">Property terminal</span><time id="snapshot">Loading snapshot…</time></header>
+<nav aria-label="Terminal views"><button data-view="research" aria-pressed="true">Notebook</button><button data-view="model-report">Price model</button><button data-view="shortlist">Shortlist <span id="short-count">0</span></button></nav>
+<main><p id="status" role="status"></p><section id="research">
+<section class="notebook" aria-labelledby="notebook-title">
+<div class="sample-card"><h1 id="notebook-title">Market notebook</h1><div class="sample-head"><div><h2>Current sample</h2><p id="count" aria-live="polite">Loading listings…</p></div><button type="button" id="clear-sample" hidden>Reset sample</button></div><div id="sample-tags" aria-label="Active sample criteria"><span>Full market</span></div></div>
+<details class="sheet notebook-panel" id="map-panel" open><summary>Market map</summary><section class="geo"><div class="draw-tools"><span class="muted">Drag to move. Shift-drag or press and hold, then trace to select an area.</span><button type="button" id="clear-area" hidden>Clear area</button><span id="draw-status" role="status"></span></div><div id="desk-map" aria-label="Market listings map"></div><div class="key"><i></i> Listing pin <i class="approx"></i> Approximate or area estimate <span id="map-density"></span></div></section>
+</details>
+
+<section id="brief" class="brief sheet" aria-label="Listing brief" hidden></section>
+<details class="distribution sheet"><summary>Asking-price distribution</summary><p class="muted">The curve shows the share of matching listings at or below each price.</p><label>Price measure<select id="measure"><option value="unit">Asking price per m²</option><option value="total">Total asking price</option></select></label><details id="similarity"><summary>Comparable listings</summary>
+<button id="ref-use" type="button">Compare with selected listing</button> <button id="ref-clear" type="button" hidden>Show all listings</button>
+<p id="ref-info" class="muted">Select a listing on the map or in the table to use as your reference.</p>
+<fieldset id="weights" disabled><legend>Similarity weights</legend>
+<label>Size<select id="w-size"></select></label><label>Floor level<select id="w-floor"></select></label><label>Building age<select id="w-age"></select></label>
+<label>Minimum score<input id="min-score" required type="number" min="0" max="100" value="75"></label></fieldset>
+<label><input type="checkbox" id="top-only"> Advertised top floor or penthouse only</label>
+<p id="peer-summary" class="muted"></p><details><summary>How the score works</summary><p class="muted">Peers share the reference property type. A perfect match scores 100. Each component falls to zero at a size ratio of 0.65, four floors apart, or 30 years apart. Enabled weights set their relative importance. Listings missing an enabled field are excluded.</p></details></details>
+<div id="cdf"></div><p class="muted">Hover to see a listing and its map pin. Click to select it, or drag to show listings in a price range.</p>
+<p id="probe-info" class="probe-info"></p><label>Inspect rank<input id="probe-rank" type="range" min="1" max="1" value="1"></label>
+<div class="cdf-controls"><label>From percentile<input id="p-low" required step="any" type="number" min="0" max="100" value="0"></label><label>To percentile<input id="p-high" required step="any" type="number" min="0" max="100" value="100"></label><button id="p-apply" type="button">Select range</button><button id="p-reset" type="button" hidden>Clear range</button></div><p id="range-info" class="muted" aria-live="polite"></p><label>Check a price<input id="threshold" type="number" min="0" step="any" placeholder="Enter €/m²"></label><p id="cdf-answer" aria-live="polite"></p></details>
+<details class="sheet notebook-panel"><summary>Listings</summary><div id="listing-preview" hidden><div class="preview-toolbar"><button id="preview-back" type="button">← Back to listings</button></div><div id="preview-content"></div></div><div id="listing-results"><div class="panelhead"><label>Order <select id="sort"><option value="source" id="default-sort">Snapshot order</option><option value="price">Lowest ask</option><option value="unit">Lowest ask per m²</option><option value="gap">Lowest ask vs model</option></select></label></div><div class="scroll"><table><thead><tr><th>Listing</th><th>Size</th><th>Floor</th><th>Ask</th><th>Ask / m²</th><th>Ask vs model</th><th data-ai-column hidden>Neighbourhood</th><th data-ai-column hidden>Building age</th><th data-ai-column hidden>Penthouse</th><th id="score-heading" hidden>Similarity</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" hidden>Show more listings</button></div></details>
+</section></section>
+<section id="model-report" hidden><div class="heading"><div><small>Held-out evaluation</small><h1>Asking-price model</h1></div></div><div id="audit"></div></section>
+<section id="shortlist" hidden><div class="heading"><div><small>Acquisition scenarios</small><h1>Shortlist</h1></div></div><div id="deals"></div></section>
+</main><section class="ai-search" aria-label="Notebook chat">
+<div id="chat-history" tabindex="0" role="region" aria-label="Conversation history"><div class="cell-output" id="notebook-output" role="log"></div><p id="notebook-status" role="status"></p></div>
+<form id="ai-search-form">
+<label class="visually-hidden" for="ai-search-request">Notebook message</label>
+<textarea id="ai-search-request" rows="2" maxlength="1000" required placeholder="Filter or analyse this sample…"></textarea>
+
+<button type="submit" class="solid" id="ai-send" aria-label="Send message">↑</button>
+</form></section></body></html>

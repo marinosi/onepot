@@ -1,0 +1,5 @@
+/web/listings.json
+/web/.listings.*
+/web/vendor/
+
+__pycache__/

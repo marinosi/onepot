@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listing · Athens Home Atlas</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css?v=photo-preview-2">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/listing-ui.js?v=photo-preview-2"></script>
+  <script defer src="/listing-page.js?v=photo-preview-2"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Athens Home Atlas home"><span class="brand-icon" aria-hidden="true">⌖</span><span>Athens <strong>Home Atlas</strong></span></a>
+    <span class="edition">Attica · Homes for sale</span>
+  </header>
+  <main class="listing-page">
+    <nav class="listing-nav" aria-label="Listing navigation"><a href="/">Back to the map</a></nav>
+    <p id="detail-status" role="status">Loading saved listing…</p>
+    <article id="listing-article" hidden aria-labelledby="detail-title">
+      <header class="listing-header">
+        <h1 id="detail-title"></h1>
+        <p id="detail-price" class="card-price"></p>
+        <p class="dialog-meta" id="detail-summary"></p>
+        <p class="listing-address" id="detail-address" hidden></p>
+        <div id="source-links" aria-label="Original listings"></div>
+        <div class="share-controls">
+          <label for="share-url">Share this listing</label>
+          <div><input id="share-url" type="url" readonly><button class="primary" id="copy-link" type="button">Copy link</button></div>
+          <p id="share-status" role="status"></p>
+        </div>
+      </header>
+      <div class="listing-layout">
+        <div class="detail-body" id="detail-content"></div>
+        <aside class="analysis-sidebar" aria-label="Listing analysis and location">
+          <section id="listing-analysis" class="listing-analysis"></section>
+        <section class="listing-location" aria-labelledby="location-heading">
+          <h2 id="location-heading">Location</h2>
+          <div id="listing-map" aria-label="Interactive map of this listing" hidden></div>
+          <p id="map-precision"></p>
+        </section>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

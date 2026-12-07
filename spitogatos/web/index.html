@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the saved Attica homes for sale on an interactive map.">
+  <script>
+    try {
+      if (localStorage.getItem("atlas-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <title>Athens Home Atlas</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="/style.css?v=photo-preview-2">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/vendor/leaflet.markercluster.js"></script>
+  <script defer src="/listing-ui.js?v=photo-preview-2"></script>
+
+  <link rel="stylesheet" href="/explorer-chat.css">
+  <script defer src="/chat-analysis.js"></script>
+  <script defer src="/explorer.js"></script>
+</head>
+<body><div id="atlas-root"></div></body>
+</html>
