@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+cd /mnt/nvme/onepot-gateway
+domain=axiograph.marinos.io
+acme_dir="acme/${domain}_ecc"
+tls_dir="tls/$domain"
+renew_at=$(sed -n "s/^Le_NextRenewTime='\([0-9][0-9]*\)'$/\1/p" "$acme_dir/$domain.conf")
+test -n "$renew_at"
+
+# Leave port 443 with nginx until the ACME client's scheduled renewal.
+if [ "$(date +%s)" -lt "$renew_at" ]; then
+    exit 0
+fi
+
+compose() {
+    docker compose -f compose.yaml -f compose.https.yaml "$@"
+}
+
+restore_https() {
+    result=$?
+    docker rm -f atlas-acme-renew >/dev/null 2>&1 || true
+    compose up -d --no-deps atlas-https || exit 1
+    exit "$result"
+}
+
+trap restore_https EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
+compose stop atlas-https
+timeout 180 docker run --rm --name atlas-acme-renew \
+    -p 192.168.1.10:443:8443 \
+    -v "$PWD/acme:/acme.sh" \
+    neilpang/acme.sh@sha256:fa65e605cadeb87ed492d6e1e676b2ea32cdf3545342521b012537469a2e265e \
+    --renew --ecc --server letsencrypt -d "$domain"
+
+# acme.sh reuses the domain key on renewal. Check the key before replacing
+# the certificate so a failed or mismatched renewal leaves nginx usable.
+cmp "$acme_dir/$domain.key" "$tls_dir/privkey.pem"
+install -o root -g 101 -m 0644 "$acme_dir/fullchain.cer" "$tls_dir/fullchain.pem.new"
+mv -f "$tls_dir/fullchain.pem.new" "$tls_dir/fullchain.pem"
